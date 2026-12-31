@@ -72,9 +72,14 @@ describe('ContactTerm', (): void => {
           game.rules
         );
 
+    game.turn.increment();
     await introduce();
     expect(contacts(two, three)).equal(1);
     expect(contacts(two, four)).equal(0);
+    // It's dated by the game's own turn, by which a first peace is told from a later one.
+    expect(
+      game.interactions.getByPlayers(two, three).map((met) => met.when())
+    ).eql([game.turn.value()]);
     await introduce();
     expect(contacts(two, three)).equal(1);
   });
